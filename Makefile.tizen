@@ -142,7 +142,7 @@ OBJDIR := obj-emscripten
 
 EXPORTED_FUNCTIONS = ["_main","_malloc","_free","_platform_emscripten_update_window_hidden_cb","_platform_emscripten_update_fullscreen_state_cb","_platform_emscripten_update_power_state_cb","_platform_emscripten_gl_context_lost_cb","_platform_emscripten_gl_context_restored_cb","_platform_emscripten_update_memory_usage_cb","_platform_emscripten_update_canvas_dimensions_cb","_platform_emscripten_get_browser"]
 
-EXPORTS := ["callMain","FS","PATH","ERRNO_CODES","ENV","stringToNewUTF8","UTF8ToString"]
+EXPORTS := ["callMain","FS","ENV","stringToNewUTF8","UTF8ToString"]
 
 LIBS   := -s USE_ZLIB=1
 CFLAGS := -s USE_ZLIB=1
