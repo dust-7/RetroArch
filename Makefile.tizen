@@ -48,8 +48,8 @@ HAVE_SHADERPIPELINE = 1
 HAVE_STATIC_VIDEO_FILTERS = 1
 HAVE_STATIC_AUDIO_FILTERS = 1
 HAVE_CONFIGFILE = 1
-HAVE_COMMAND = 0
-HAVE_STDIN_CMD = 0
+HAVE_COMMAND = 1
+HAVE_STDIN_CMD ?= 1
 HAVE_CHEATS = 1
 HAVE_RMODTRACKER = 1
 HAVE_CORE_INFO_CACHE = 1
@@ -140,9 +140,11 @@ INITIAL_HEAP ?= 134217728
 
 OBJDIR := obj-emscripten
 
-EXPORTED_FUNCTIONS = ["_main","_malloc","_free","_cmd_reload_config","_platform_emscripten_update_window_hidden_cb","_platform_emscripten_update_fullscreen_state_cb","_platform_emscripten_update_power_state_cb","_platform_emscripten_gl_context_lost_cb","_platform_emscripten_gl_context_restored_cb","_platform_emscripten_update_memory_usage_cb","_platform_emscripten_update_canvas_dimensions_cb","_platform_emscripten_get_browser"]
+EXPORTED_FUNCTIONS = ["_main","_malloc","_free","_cmd_reload_config","_platform_emscripten_update_window_hidden_cb","_platform_emscripten_update_fullscreen_state_cb","_platform_emscripten_update_power_state_cb","_platform_emscripten_gl_context_lost_cb","_platform_emscripten_gl_context_restored_cb","_platform_emscripten_update_memory_usage_cb","_platform_emscripten_update_canvas_dimensions_cb","_platform_emscripten_get_browser","_platform_emscripten_command_raise_flag","EmscriptenSendCommand","EmscriptenReceiveCommandReply"]
 
 EXPORTS := ["callMain","FS","ENV","stringToNewUTF8","UTF8ToString"]
+
+DEFAULT_LIBRARY_FUNCS_TO_INCLUDE = ["$$EmscriptenSendCommand","$$EmscriptenReceiveCommandReply"]
 
 LIBS   := -s USE_ZLIB=1
 CFLAGS := -s USE_ZLIB=1
@@ -181,6 +183,7 @@ endif
 LDFLAGS := -L. --no-heap-copy -s TOTAL_STACK=$(STACK_SIZE) -s TOTAL_MEMORY=$(INITIAL_HEAP) \
            -s EXPORTED_RUNTIME_METHODS=$(EXPORTS) -s EXIT_RUNTIME=1 \
            -s ALLOW_MEMORY_GROWTH=1 -s EXPORTED_FUNCTIONS=$(EXPORTED_FUNCTIONS) \
+           -s DEFAULT_LIBRARY_FUNCS_TO_INCLUDE='$(DEFAULT_LIBRARY_FUNCS_TO_INCLUDE)' \
            -s MODULARIZE=1 -s EXPORT_NAME="libretro_$(subst -,_,$(LIBRETRO))" \
            -s DISABLE_DEPRECATED_FIND_EVENT_TARGET_BEHAVIOR=0 \
            -s ENVIRONMENT=web,worker \
